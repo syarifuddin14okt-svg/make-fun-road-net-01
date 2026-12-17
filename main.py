@@ -1,4 +1,6 @@
 # Multi-source Dijkstra over packed edges; fast int parsing, early stop.
+# Clarity pass: distances and heap entries are packed ints throughout,
+# so the hot loop avoids tuple allocation entirely.
 import os
 try:
     from _heapq import heappush, heappop
@@ -87,5 +89,6 @@ for _ in range(it[0]):
                 heappush(heap, (nd << 13) | v)
     ans.append(str(cnt) + " " + str(total))
 
+# One "count total" line per network, trailing newline included.
 with open(os.path.join(out_dir, name.rsplit(".", 1)[0] + ".out"), "w") as f:
     f.write("\n".join(ans) + "\n")
