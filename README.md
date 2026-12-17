@@ -8,7 +8,9 @@ and writing `/output/<id>.out`.
 
 ## Approach
 
-- Parse every integer at once with `map(int, data.split())`.
+- Parse every integer at once with the C JSON scanner (separators
+  turned into commas), falling back to `map(int, data.split())`.
+- Tiny dense maps keep only the shortest of parallel roads.
 - One multi-source Dijkstra per map (all hubs seeded at distance 0),
   so zero-length roads, parallel roads and self-loops need no special
   cases (self-loops are dropped while building the adjacency lists).
