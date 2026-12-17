@@ -1,3 +1,4 @@
+# Multi-source Dijkstra over packed edges; fast int parsing, early stop.
 import os
 try:
     from _heapq import heappush, heappop
